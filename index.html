@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Rubik:wght@900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=202612022023">
 </head>
 <body>
 
@@ -47,7 +47,8 @@
   <button class="lang" id="lang" type="button" aria-label="Trocar idioma / Switch language" data-on="pt"><span>PT</span><span>EN</span></button>
   <div class="top-r">
     <!-- troca a página entre "meus trabalhos" e "recursos grátis" (js/recursos.js) -->
-    <button class="btn btn-sm btn-ghost res-toggle" type="button" data-i18n="resOpen">Recursos grátis</button>
+    <!-- os dois textos ficam um em cima do outro: o botão tem sempre o tamanho do maior, só troca o que aparece -->
+    <button class="btn btn-sm btn-ghost res-toggle" type="button"><span class="res-lbl"><span class="l-open" data-i18n="resOpen">Recursos grátis</span><span class="l-back" data-i18n="resBack" aria-hidden="true">Meus trabalhos</span></span></button>
     <a class="btn btn-sm" id="navDiscord" href="#" target="_blank" rel="noopener">Discord</a>
   </div>
 </header>
@@ -78,7 +79,7 @@
     <p class="pitch"><span data-i18n="pitch1"></span><strong data-i18n="pitch2"></strong><span data-i18n="pitch3"></span><strong data-i18n="pitch4"></strong><span data-i18n="pitch5"></span></p>
     <div class="hero-btns">
       <a class="btn" id="ctaDiscord" href="#" target="_blank" rel="noopener" ><span data-i18n="cta">Falar no Discord</span><span class="arr" aria-hidden="true">→</span></a>
-      <button class="btn btn-ghost res-toggle" type="button" data-i18n="resOpen">Recursos grátis</button>
+      <button class="btn btn-ghost res-toggle" type="button"><span class="res-lbl"><span class="l-open" data-i18n="resOpen">Recursos grátis</span><span class="l-back" data-i18n="resBack" aria-hidden="true">Meus trabalhos</span></span></button>
     </div>
   </div>
 
@@ -144,16 +145,16 @@
   </section>
 </div>
 
-<script src="dados.js"></script>
+<script src="dados.js?v=202612022023"></script>
 <!-- o motor, dividido por sistema (a ordem importa: cada um usa o que veio antes) -->
-<script src="js/estado.js"></script>
-<script src="js/recursos.js"></script>
-<script src="js/janelas.js"></script>
-<script src="js/secoes.js"></script>
-<script src="js/telacheia.js"></script>
-<script src="js/contato.js"></script>
-<script src="js/texto-queimando.js"></script>
-<script src="js/fundo.js"></script>
-<script src="js/principal.js"></script>
+<script src="js/estado.js?v=202612022023"></script>
+<script src="js/recursos.js?v=202612022023"></script>
+<script src="js/janelas.js?v=202612022023"></script>
+<script src="js/secoes.js?v=202612022023"></script>
+<script src="js/telacheia.js?v=202612022023"></script>
+<script src="js/contato.js?v=202612022023"></script>
+<script src="js/texto-queimando.js?v=202612022023"></script>
+<script src="js/fundo.js?v=202612022023"></script>
+<script src="js/principal.js?v=202612022023"></script>
 </body>
 </html>

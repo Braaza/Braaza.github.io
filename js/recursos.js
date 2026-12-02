@@ -42,10 +42,11 @@ function renderResourceTexts() {
 let resMode = location.hash === '#recursos';
 document.body.classList.toggle('modo-recursos', resMode);
 
+// o botão tem os dois textos (o CSS mostra um conforme o modo); aqui só avisa leitores de tela qual vale
 function updateResButtons() {
   for (const b of document.querySelectorAll('.res-toggle')) {
-    b.dataset.i18n = resMode ? 'resBack' : 'resOpen';  // o mesmo botão vira o "voltar"
-    b.textContent = TEXT[lang][b.dataset.i18n];
+    b.querySelector('.l-open').toggleAttribute('aria-hidden', resMode);
+    b.querySelector('.l-back').toggleAttribute('aria-hidden', !resMode);
   }
 }
 
