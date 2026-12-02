@@ -43,6 +43,8 @@ function textGL() {
   const c = document.createElement('canvas');
   const gl = c.getContext('webgl2', { premultipliedAlpha: true, preserveDrawingBuffer: true });
   if (!gl) return (TG = false);
+  // se o navegador derrubar esse contexto (limite de WebGL no celular), cria outro na próxima vez
+  c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); TG = null; });
   const sh = (t, src) => { const x = gl.createShader(t); gl.shaderSource(x, src); gl.compileShader(x); return x; };
   const prog = gl.createProgram();
   gl.attachShader(prog, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, TEXT_FRAG));

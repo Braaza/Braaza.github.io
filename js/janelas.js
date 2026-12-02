@@ -268,20 +268,50 @@ backEls.forEach((el, k) => {
 
 /* =========== DESENHO + QUEIMA =========== */
 let DIST = null, SHARED_EDGE = null;
+// Parte de CPU: os mapas de ruído (calcula uma vez só e guarda)
 function ensureFields(W) {
   if (W.field) return;
   W.field = burnField(W.seed + 3);
   W.edge = SHARED_EDGE || (SHARED_EDGE = edgeFields(11)); // a mesma borda em todas: na troca elas coincidem
   W.dist = DIST || (DIST = borderDist());
+  W.fdata = new Float32Array(NW * NH * 4);
+  for (let k = 0; k < NW * NH; k++) {
+    W.fdata[k * 4] = W.field[k]; W.fdata[k * 4 + 1] = W.edge[0][k]; W.fdata[k * 4 + 2] = W.edge[1][k]; W.fdata[k * 4 + 3] = W.dist[k];
+  }
+}
+
+/* Parte de GPU: o "contexto WebGL" de cada janela.
+   Navegadores limitam quantos contextos WebGL uma página pode ter ao mesmo tempo (no celular,
+   principalmente dentro de apps como o Discord, o limite é baixo). Passando do limite, o navegador
+   derruba um deles e mostra aquela carinha triste no lugar. Então: só fica com contexto quem foi
+   usado por último (no máximo GL_MAX), e o resto é devolvido. Se o navegador derrubar mesmo assim,
+   a janela troca o canvas por um novo e cria outro contexto na próxima vez que aparecer. */
+const GL_MAX = matchMedia('(pointer: coarse)').matches ? 3 : 8;
+function freshCanvas(W) {
+  const c = W.glc.cloneNode(false);
+  W.glc.replaceWith(c); W.glc = c;
+  c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (W.glc === c) { W.G = null; W.dirty = true; freshCanvas(W); } });
+}
+function releaseGL(W) {
+  if (!W.G) return;
+  try { W.G.gl.getExtension('WEBGL_lose_context')?.loseContext(); } catch (e) {}
+  W.G = null;
+  freshCanvas(W);
+}
+function ensureGL(W) {
+  W.lastUsed = performance.now();
+  if (W.G) return;
+  ensureFields(W);
+  if (!W.glWatch) { W.glWatch = true; freshCanvas(W); }
+  // abre espaço: devolve o contexto das janelas que não aparecem há mais tempo
+  const live = wins.filter((o) => o.G && o !== W && !o.el.classList.contains('leaving') && wins.indexOf(o) !== active)
+    .sort((a, b) => a.lastUsed - b.lastUsed);
+  while (live.length && wins.filter((o) => o.G).length >= GL_MAX) releaseGL(live.shift());
   W.G = setupGL(W.glc);
   if (W.G) {
-    const data = new Float32Array(NW * NH * 4);
-    for (let k = 0; k < NW * NH; k++) {
-      data[k * 4] = W.field[k]; data[k * 4 + 1] = W.edge[0][k]; data[k * 4 + 2] = W.edge[1][k]; data[k * 4 + 3] = W.dist[k];
-    }
     const { gl } = W.G;
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, W.G.texField);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, NW, NH, 0, gl.RGBA, gl.FLOAT, data);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, NW, NH, 0, gl.RGBA, gl.FLOAT, W.fdata);
   }
   W.texDirty = true;
 }
@@ -355,13 +385,14 @@ const idle = (f) => { warmQ = warmQ.then(() => new Promise((ok) => {
 })); };
 function prewarm(W) {
   idle(() => {
-    ensureFields(W);
-    if (W.texDirty && W.sw) uploadTex(W);
+    ensureFields(W);                                   // a conta pesada de CPU fica pronta
+    // no PC também já cria o WebGL e manda a imagem (no celular só na hora, pra não passar do limite)
+    if (GL_MAX > 3 && wins.filter((o) => o.G).length < GL_MAX - 1) { ensureGL(W); if (W.texDirty && W.sw) uploadTex(W); }
   });
 }
 
 function render(W, dt, edgeOn, t) {
-  ensureFields(W);
+  ensureGL(W);
   const wa = .5 + .5 * Math.sin(t * .5);
   const G = W.G;
   if (G) {
