@@ -60,7 +60,7 @@ const LINKS = [
   { name: 'TikTok',  url: 'https://www.tiktok.com/@braazavesta', icon: '' },
   { name: 'X',       url: 'https://x.com/BraazaVesta', icon: '' },
   { name: 'GitHub',  url: 'https://github.com/Braaza', icon: '' },
-  { name: 'E-mail',  url: 'mailto:braaza2013@gmail.com', icon: '' },
+  { name: 'braaza2013@gmail.com', url: 'mailto:braaza2013@gmail.com', icon: '' },
 ];
 
 
