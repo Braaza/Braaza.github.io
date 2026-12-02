@@ -1,0 +1,24 @@
+# Atualiza o stats.json (visitas dos jogos / membros dos grupos) uma vez por dia.
+# Também dá pra rodar na hora: aba Actions → "Atualizar números" → Run workflow.
+name: Atualizar números
+on:
+  schedule:
+    - cron: '37 9 * * *'   # todo dia às 9:37 UTC (6:37 em São Paulo)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/stats.mjs
+      - name: Salvar se mudou
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add stats.json
+          git diff --cached --quiet || (git commit -m "Atualiza números dos jogos" && git push)
