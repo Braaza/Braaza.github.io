@@ -133,7 +133,7 @@ const STUDIOS = [
   { name: 'Garden Voice', link: 'https://www.roblox.com/games/126739807681209/Garden-Voice',
     icon: 'img/studios/garden-voice-icon.png', img: 'img/studios/garden-voice.jpg', video: '', hue: 0,
     type: 'game', placeId: 126739807681209,
-    role: { pt: '', en: '' },          // cargo: ainda falta
+    role: { pt: 'Modelador', en: '3D Modeler' },
     feedback: { pt: '', en: '' } },    // sem feedback ainda: a caixa de mensagem some sozinha
 
   { name: 'MushYO!', link: 'https://www.roblox.com/games/17274762379/MushYO',
