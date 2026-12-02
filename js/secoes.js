@@ -94,7 +94,7 @@ function renderStudioInfo(anim) {
     for (const a of [name, icon]) { if (st.link) a.href = st.link; else a.removeAttribute('href'); }
     // cargos: pode ser um ou vários (array). Cada um vira uma caixinha
     const roles = document.getElementById('stRole'); roles.textContent = '';
-    const list = Array.isArray(st.role[lang]) ? st.role[lang] : [st.role[lang]];
+    const list = [].concat(st.role?.[lang] || []).filter(Boolean); // sem cargo = sem caixinha
     for (const r of list) {
       // cada cargo pode ser só o texto, ou { text, color } pra ter cor própria
       const t = document.createElement('span'); t.className = 'st-tag';
@@ -103,7 +103,7 @@ function renderStudioInfo(anim) {
       if (col && CSS.supports('color', col)) { t.classList.add('c'); t.style.setProperty('--c', col); }
       roles.appendChild(t);
     }
-    document.getElementById('stQuote').textContent = st.feedback[lang] || '';
+    document.getElementById('stQuote').textContent = st.feedback?.[lang] || ''; // vazio: o CSS esconde a caixa
   };
   if (!anim) return fill();
   box.classList.add('swap');                       // some, troca o conteúdo, aparece

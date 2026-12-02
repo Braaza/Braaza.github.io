@@ -30,7 +30,7 @@ const GROUPS = TOPICS.map((t) => {
 const STUDIO_BASE = WORKS.length;
 const STUDIO_GROUP = STUDIOS.map((_, k) => STUDIO_BASE + k);
 for (const st of STUDIOS) WORKS.push({ rotating: STUDIOS.length > 1, title: { pt: st.name, en: st.name },
-  tag: { pt: [].concat(st.role.pt).map((r) => r.text || r).join(' · '), en: [].concat(st.role.en).map((r) => r.text || r).join(' · ') },
+  tag: { pt: [].concat(st.role?.pt || []).map((r) => r.text || r).join(' · '), en: [].concat(st.role?.en || []).map((r) => r.text || r).join(' · ') },
   video: st.video, img: st.img, hue: st.hue, link: st.link, studio: true });
 
 let lang = 'pt';

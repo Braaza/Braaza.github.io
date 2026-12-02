@@ -228,6 +228,7 @@ footer{position:absolute;left:0;right:0;bottom:0;padding:10px 0 14px;color:var(-
 .screen{position:relative;aspect-ratio:16/9}
 .screen canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .notrans{transition:none!important}
+.st-quote:empty,.st-tags:empty{display:none} /* studio sem feedback/cargo: some a caixa */
 .pc{position:absolute;width:0;height:0;pointer-events:none} /* cantos da janela (o script lê a posição na tela) */
 .leaving{z-index:6!important}
 .leaving .cap{opacity:0!important;transition:opacity .25s!important}

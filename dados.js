@@ -116,7 +116,7 @@ const WORKS = [
      img ou video: o que aparece na janela (vídeo aqui NÃO fica em loop)
      role:     seu cargo. Um texto, ou uma lista pra vários.
                Cada cargo pode ter cor: { text: 'UI', color: '#3b82f6' }
-     feedback: o que o cliente disse (aparece como mensagem)
+     feedback: o que o cliente disse (aparece como mensagem). Vazio = a caixa some.
      type:     o que é, e o que aparece no subtítulo da janela:
                'game'    jogo do Roblox  → "+60,9M Visitas"   (precisa do placeId)
                'studio'  grupo do Roblox → "+260,2K Membros"  (precisa do groupId)
@@ -130,6 +130,12 @@ const WORKS = [
    Pra adicionar outro: copie o bloco { ... }, cole embaixo e troque os dados.
    --------------------------------------------------------------------------- */
 const STUDIOS = [
+  { name: 'Garden Voice', link: 'https://www.roblox.com/games/126739807681209/Garden-Voice',
+    icon: 'img/studios/garden-voice-icon.png', img: 'img/studios/garden-voice.jpg', video: '', hue: 0,
+    type: 'game', placeId: 126739807681209,
+    role: { pt: '', en: '' },          // cargo: ainda falta
+    feedback: { pt: '', en: '' } },    // sem feedback ainda: a caixa de mensagem some sozinha
+
   { name: 'MushYO!', link: 'https://www.roblox.com/games/17274762379/MushYO',
     icon: 'img/studios/mushyo-icon.png', img: 'img/studios/mushyo.png', video: '', hue: 0,
     type: 'game', placeId: 17274762379,
