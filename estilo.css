@@ -1,0 +1,323 @@
+/* ============================================================================
+   ESTILO DO SITE (o "Properties" de tudo)
+   Cores principais ficam em :root, logo abaixo. Mudou lá, muda no site inteiro.
+   ============================================================================ */
+/* VOICE   calmo e seguro: pouco texto, cada linha com motivo de estar ali
+   IDEA    papéis numa mesa escura: na troca, o trabalho da frente queima e some, e o próximo aparece
+   PICTURE janelas fixas no fundo; a da frente acompanha o tópico que a pessoa está lendo
+   COLOUR  quase-preto #0a0a0b, texto #ededed, cinza #d4d4da, vermelho #e5383b, brasa #ff6a1a
+   TYPE    Geist (uma família só, variando peso e tamanho)
+   LAYOUT  topo fixo (idioma | contato); texto numa coluna estreita à esquerda rolando por cima */
+
+:root{
+  color-scheme:dark;
+  --bg:#0a0a0b;
+  --ink:#ededed;
+  --mute:#d4d4da; /* cinza dos textos secundários (era #8a8a8f, sumia em fundo claro) */
+  --line:#1f1f22;
+  --red:#e5383b;
+}
+*{box-sizing:border-box;min-width:0}
+/* Scroll "em telas": cada parte ocupa a tela inteira e a rolagem para no começo de cada uma.
+   Assim a janela só troca quando o assunto anterior já saiu da tela. */
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
+.hero,.topic,.block{scroll-snap-align:start;scroll-snap-stop:always;min-height:100svh}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+/* contorno de foco só aparece pra quem navega pelo teclado, e em branco */
+:focus{outline:none}
+:focus-visible{outline:2px solid #ffffffb3;outline-offset:3px}
+
+/* ---------- Topo fixo ---------- */
+header.top{position:fixed;top:0;left:0;right:0;z-index:20;height:68px;display:flex;justify-content:space-between;align-items:center;
+  padding:0 max(2.5vw,16px) 0 max(5vw,20px);background:linear-gradient(#0a0a0bf0,#0a0a0b00)}
+.lang{position:relative;display:flex;padding:3px;border-radius:999px;border:1px solid #ffffff1f;background:#0a0a0b99;backdrop-filter:blur(8px);cursor:pointer;
+  font:500 13px Geist,sans-serif;color:var(--mute);transition:border-color .2s,transform .15s}
+.lang:active{transform:scale(.96)}
+/* a pílula branca que desliza pro idioma ativo */
+.lang::before{content:'';position:absolute;top:3px;left:3px;width:40px;height:30px;border-radius:999px;background:var(--ink);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.lang[data-on=en]::before{transform:translateX(40px)}
+.lang span{position:relative;width:40px;height:30px;display:grid;place-items:center;transition:color .3s}
+.lang[data-on=pt] span:first-of-type,.lang[data-on=en] span:last-of-type{color:var(--bg)}
+.btn.btn-sm{height:34px;padding:0 15px;font-size:13px}
+
+/* ---------- Camada de texto ----------
+   Cobre a tela toda, então deixa os cliques passarem (igual Active = false num Frame)
+   e só os elementos de verdade recebem clique. */
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 max(5vw,20px);pointer-events:none}
+/* textos um pouco mais pra esquerda (até 80px, só quando sobra espaço dos lados; no celular nada muda). As janelas não se mexem. */
+.wrap{left:calc(-1 * clamp(0px, (100vw - 1100px) / 2, 80px) + var(--cx, 0px))}
+/* --cx = deslocamento que centraliza o conjunto texto + janela na tela (calculado no js/janelas.js) */
+.wrap a,.wrap button,.wrap p,.wrap h1,.wrap h2,.wrap h3,.wrap footer,.burn{pointer-events:auto}
+.narrow{max-width:450px}
+/* sombra dos textos normais (os que queimam usam a sombra de .burn) */
+.wrap h1,.wrap h2,.wrap h3,.wrap p,.wrap footer,.st-name,.socials .off{text-shadow:0 2px 28px #000,0 1px 8px #000c}
+
+/* ---------- Hero ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:96px 0 64px}
+.hero>*{width:fit-content}
+h1{font-size:clamp(64px,9vw,140px);font-weight:700;line-height:.9;letter-spacing:-.055em;margin:0}
+.lead{font-size:clamp(19px,2vw,24px);line-height:1.4;color:var(--ink);font-weight:500;margin:28px 0 6px}
+.icon{height:1.05em;width:auto;vertical-align:-.17em;margin:0 .12em}
+/* linha "Full-stack Roblox Developer": sombra mais forte (texto e ícone) */
+.wrap .lead{text-shadow:0 2px 28px #000,0 1px 10px #000,0 0 3px #000c}
+.lead .icon{filter:drop-shadow(0 1px 8px #000) drop-shadow(0 0 2px #000c)}
+.since{font-size:15px;color:var(--mute);margin:0 0 10px;font-variant-numeric:tabular-nums}
+.pitch{font-size:15px;color:var(--mute);margin:0 0 36px}
+.pitch strong{color:#fff;font-weight:600}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;font-size:15px;font-weight:500;background:var(--ink);color:var(--bg);pointer-events:auto;
+  transition:background .2s,transform .2s cubic-bezier(.3,1.4,.5,1),box-shadow .3s}
+/* brilho que passa pelo botão ao passar o mouse */
+.btn::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffffcc 50%,transparent 65%);transform:translateX(-120%);transition:transform .6s ease}
+.btn:active{transform:translateY(0) scale(.97);box-shadow:0 4px 12px -6px #ff6a1a88;transition-duration:.08s}
+.btn .arr{display:inline-block;transition:transform .25s;font-size:1.3em;line-height:0;position:relative;top:-.04em}
+.btn:focus-visible{outline:2px solid #ffffffb3;outline-offset:3px}
+
+/* ---------- Texto de cada parte entra depois da imagem ----------
+   Quando a parte fica ativa (classe .shown), o texto sobe e aparece com um pequeno atraso,
+   assim a janela começa a trocar primeiro e o olho vai pra imagem, depois pro texto. */
+.topic>*,.block>*:not(footer){opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.topic.shown>*,.block.shown>*:not(footer){opacity:1;transform:none;transition-delay:.45s}
+.topic.shown>*:nth-child(2),.block.shown>*:nth-child(2){transition-delay:.55s}
+.block.shown>*:nth-child(3){transition-delay:.65s}
+/* Efeitos de "passar o mouse" só em aparelhos com mouse.
+   No celular o toque "gruda" o :hover e o botão ficava aceso depois de tocar. */
+@media(hover:hover){
+  .lang:hover{border-color:#ffffff40}
+  .btn:hover{background:#fff;transform:translateY(-2px);box-shadow:0 10px 28px -10px #ff6a1a99,0 0 0 1px #ff8a3d33}
+  .btn:hover::after{transform:translateX(120%)}
+  .btn:hover .arr{transform:translateX(4px)}
+  .socials a:hover .ic{transform:translateY(-2px) rotate(-6deg)}
+  .st-arrow:hover{border-color:#ffffff55;background:#ffffff12}
+  #stPrev:hover{transform:translateX(-3px)}
+  #stNext:hover{transform:translateX(3px)}
+  a.st-icon[href]:hover{transform:scale(1.06)}
+  a.st-name[href]:hover{color:#fff;text-decoration:underline;text-decoration-color:#ff8a3d;text-underline-offset:4px}
+  .st-dots button:hover{background:#ffffff80}
+  .back:hover{background:#fff;transform:scale(1.06)}
+}
+/* no celular, tira o "flash" de toque do navegador e deixa só o afundar ao apertar */
+*{-webkit-tap-highlight-color:transparent}
+
+@media(prefers-reduced-motion:reduce){.topic>*,.block>*{opacity:1!important;transform:none!important;transition:none!important}}
+
+/* ---------- Tópicos ---------- */
+h2{font-size:15px;font-weight:500;color:var(--mute);margin:0}
+.topic{display:flex;flex-direction:column;justify-content:center;padding:80px 0}
+.topic h2{margin-bottom:18px}
+.block h2{margin-bottom:12px}
+.topic h3,.block h3{font-size:clamp(30px,3.4vw,44px);font-weight:600;letter-spacing:-.03em;line-height:1.1;margin:0 0 12px}
+.topic p{color:#c9c9ce;font-size:18px;margin:0}
+section.block{position:relative;display:flex;flex-direction:column;justify-content:center;padding:80px 0}
+.say{font-size:clamp(24px,2.6vw,32px);line-height:1.3;letter-spacing:-.02em;margin:16px 0 0;max-width:24ch}
+.say em{font-style:normal;color:var(--mute)}
+.socials{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:20px;font-size:22px;font-weight:500;letter-spacing:-.02em}
+.socials a,.socials .off{display:inline-flex;align-items:center;gap:10px}
+.socials .ic{width:24px;height:24px;flex:none;display:grid;place-items:center;transition:transform .25s}
+.socials .ic img,.socials .ic svg{width:100%;height:100%;object-fit:contain}
+.socials .off{color:#4a4a50}
+.visits{margin:28px 0 0;font-size:14px;color:var(--mute)}
+.visits b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+
+/* ---------- Texto queimando ao passar o mouse ----------
+   O script desenha o texto num canvas por cima e queima com o mesmo shader das janelas. */
+.burn{position:relative;display:inline-block;text-shadow:none!important;filter:var(--bs,drop-shadow(0 2px 14px #000c))}
+.cap .burn{--bs:drop-shadow(0 2px 5px #000a) drop-shadow(0 0 1.5px #0008)} /* título da janela: sombra mais leve */
+.burn-cv{position:absolute;pointer-events:none}
+/* Fonte dos textos que queimam: Rubik Black (grátis, Google Fonts, carregada no index.html).
+   :is(...) dá a mesma força de seletor que ".topic h3" e ".cap strong", e como vem depois, ganha. */
+:is(h1,h3,strong,span).burn{font-family:'Rubik','Geist',system-ui,sans-serif;font-weight:900;letter-spacing:-.01em}
+h1.burn{font-size:clamp(56px,7.6vw,118px);letter-spacing:-.02em}
+h3.burn{font-size:clamp(28px,3.1vw,40px)}   /* a Rubik é mais larga: assim "Minhas Participações" continua numa linha só */
+.socials .off{font-family:'Rubik','Geist',system-ui,sans-serif;font-weight:900;letter-spacing:-.01em} /* links ainda sem endereço: mesma fonte dos outros */
+
+/* ---------- Trabalhos: carrossel dos studios ---------- */
+.st{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;margin-top:28px;touch-action:pan-y;pointer-events:auto} /* pan-y: o dedo rola a página na vertical, e o deslizar pro lado fica pro carrossel */
+.st-arrow{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff1f;background:#0a0a0b80;color:var(--ink);display:grid;place-items:center;cursor:pointer;
+  backdrop-filter:blur(6px);transition:transform .25s cubic-bezier(.3,1.4,.5,1),border-color .2s,background .2s}
+.st-arrow:active{transform:scale(.9)!important}
+.st-info{min-width:0;transition:opacity .35s ease,transform .35s ease}
+.st-info.swap{opacity:0;transform:translateY(8px)}
+.st-head{display:flex;align-items:center;gap:12px}
+.st-id{display:grid;gap:5px;min-width:0}
+.st-tags{display:flex;flex-wrap:wrap;gap:5px}
+.st-icon{width:60px;height:60px;flex:none;border-radius:50%;transition:transform .25s cubic-bezier(.3,1.4,.5,1);overflow:hidden;display:grid;place-items:center;font-weight:700;font-size:20px;color:#fff;
+  background:radial-gradient(circle at 30% 30%,#ff8a3d,#b3141a 70%)}
+.st-icon img{width:100%;height:100%;object-fit:cover}
+.st-icon:not([href]){cursor:default}
+.st-name{font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.2;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-tag{padding:2px 7px;border-radius:5px;font-size:11px;font-weight:500;line-height:1.5;white-space:nowrap;
+  color:#e6e6ea;background:#131315e6;border:1px solid #ffffff1f}
+/* cargo com cor própria (--c vem do script): fundo escuro puxado pra cor, borda e texto na cor */
+.st-tag.c{color:color-mix(in srgb,var(--c) 70%,#fff);background:color-mix(in srgb,var(--c) 22%,#0c0c0e);border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.st-quote{position:relative;margin:16px 0 0;padding:12px 15px;border-radius:4px 14px 14px 14px;font-size:15px;line-height:1.55;color:#d6d6da;
+  background:#0c0c0ebf;border:1px solid #ffffff14;backdrop-filter:blur(8px);box-shadow:0 12px 30px -16px #000}
+.st-quote::before{content:'“'}.st-quote::after{content:'”'}
+.st-quote:empty{display:none}
+/* pontinhos do carrossel: cinzas semi-transparentes; o atual estica e fica branco */
+.st-dots{grid-column:2;grid-row:2;display:flex;align-items:center;gap:6px;margin-top:2px}
+.st-dots button{width:6px;height:6px;padding:0;border:0;border-radius:999px;background:#ffffff40;cursor:pointer;
+  transition:width .4s cubic-bezier(.3,1.2,.5,1),background .3s}
+.st-dots button[aria-current=true]{width:22px;background:#fff}
+.st-dots:has(button:only-child){display:none}
+.front.link .win{cursor:pointer}
+
+/* rodapé preso na margem de baixo da última tela */
+footer{position:absolute;left:0;right:0;bottom:0;padding:10px 0 14px;color:var(--mute);font-size:12px;line-height:1.4;border-top:1px solid #ffffff0d}
+
+/* ---------- Contato + widget do Discord ---------- */
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(24px,6vw,96px);align-items:center}
+.dw{pointer-events:auto;width:100%;max-width:380px;justify-self:end;padding:22px;border-radius:16px;background:#111113e6;border:1px solid #ffffff14;
+  box-shadow:0 30px 80px -30px #000,0 0 0 1px #00000080;backdrop-filter:blur(10px);
+  opacity:0;transform:translateY(24px) scale(.97);filter:blur(6px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1),filter .8s ease}
+.dw.show{opacity:1;transform:none;filter:none;transition-delay:1.1s}  /* espera a janela queimar */
+.dw-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.dw-icon{width:48px;height:48px;border-radius:14px;flex:none;display:grid;place-items:center;font-weight:700;font-size:22px;color:#fff;
+  background:radial-gradient(circle at 30% 30%,#ff8a3d,#b3141a 70%);overflow:hidden}
+.dw-icon img{width:100%;height:100%;object-fit:cover}
+.dw-title{display:grid;gap:2px}
+.dw-title strong{font-size:18px;letter-spacing:-.02em;line-height:1.2}
+.dw-title span{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:7px}
+.dw-title span:not(:empty)::before{content:'';width:8px;height:8px;border-radius:50%;background:#ff8a3d;box-shadow:0 0 8px #ff8a3d}
+.dw-list{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px;max-height:240px;overflow:auto}
+.dw-list:empty{display:none}
+.dw-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.dw-stats:empty{display:none}
+.dw-stats div{padding:10px 12px;border-radius:10px;background:#ffffff08;border:1px solid #ffffff0d}
+.dw-stats b{display:block;font-size:20px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.dw-stats span{font-size:12px;color:var(--mute)}
+.dw-sub{margin:0 0 10px;font-size:12px;color:var(--mute)}
+.dw-sub:empty{display:none}
+.dw-list li.sk{height:28px;border-radius:8px;background:linear-gradient(90deg,#ffffff08,#ffffff14,#ffffff08);background-size:200% 100%;animation:sk 1.2s linear infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.dw-who{display:grid;min-width:0}
+.dw-who small{font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dw-list li{display:flex;align-items:center;gap:10px;font-size:14px;color:#d6d6da;min-width:0}
+.dw-list li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dw-av{position:relative;width:28px;height:28px;flex:none;border-radius:50%;background:#2a2a2e;overflow:visible}
+.dw-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.dw-av i{position:absolute;right:-2px;bottom:-2px;width:10px;height:10px;border-radius:50%;border:2px solid #111113;background:#3ba55d}
+.dw-av i.idle{background:#faa61a}.dw-av i.dnd{background:#ed4245}
+.dw-join{width:100%;justify-content:center}
+
+/* ---------- Brilhos do fundo ---------- */
+.orb{position:fixed;z-index:0;pointer-events:none;border-radius:50%;will-change:transform}
+.orb-red{width:70vmax;height:70vmax;left:-12vmax;top:28vh;background:radial-gradient(circle,#d4141c40 0,#d4141c18 35%,transparent 68%)}
+.orb-orange{width:60vmax;height:60vmax;right:-14vmax;top:-22vh;background:radial-gradient(circle,#ff7a1838 0,#ff7a1414 38%,transparent 68%)}
+
+/* ---------- Brasas no fundo ---------- */
+.embers{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* ---------- Janelas no fundo ---------- */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;perspective:1100px;perspective-origin:50% 50%;--w:46vw}
+
+/* Cada janela tem 3 camadas (igual Frames aninhados):
+   .slot = posição na tela, anima quando troca de lugar
+   .bob  = o balanço em idle
+   .win  = a janela em si (máscara de papel queimado + desfoque) */
+.slot{position:absolute;left:0;top:0;width:var(--w);transform-origin:0 0;
+  /* rotateY gira em volta da borda esquerda: o lado esquerdo fica maior que o direito */
+  transform:translate(var(--x),var(--y)) rotateY(var(--ry,14deg)) rotateZ(var(--rz,0deg)) scale(var(--s,1));
+  opacity:var(--o,1);transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity 1s}
+.bob{animation:bob var(--dur,7s) ease-in-out infinite;animation-delay:var(--delay,0s);will-change:transform}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(var(--amp,-14px)) rotate(var(--rot,.8deg))}}
+.s0 .bob{--amp:-5px;--rot:.15deg}
+/* A máscara (gerada pelo script) recorta a janela com a borda irregular de papel queimado */
+.win{position:relative;border-radius:6px;overflow:hidden;transition:filter 1s}
+/* A imagem da janela é desenhada num <canvas>: assim dá pra "queimar" pixel a pixel */
+.screen{position:relative;aspect-ratio:16/9}
+.screen canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.notrans{transition:none!important}
+.pc{position:absolute;width:0;height:0;pointer-events:none} /* cantos da janela (o script lê a posição na tela) */
+.leaving{z-index:6!important}
+.leaving .cap{opacity:0!important;transition:opacity .25s!important}
+.vids{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
+/* Legenda no canto superior direito da imagem, flutuando. --cx/--cy = deslocamento pelo mouse (parallax) */
+.cap{position:absolute;top:0;right:0;padding:clamp(56px,8%,96px) clamp(48px,6%,84px) 0;text-shadow:0 2px 14px #000,0 0 4px #000;display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right;opacity:0;
+  transition:opacity .3s;animation:capFloat 4.5s ease-in-out infinite}
+@keyframes capFloat{0%,100%{translate:0 0}50%{translate:0 -3px}}
+.cap strong{font-size:clamp(18px,2vw,30px);font-weight:700;letter-spacing:-.025em;line-height:1.15}
+.cap span{text-shadow:0 2px 16px #000,0 0 5px #000,0 0 2px #000;font-size:clamp(11px,.85vw,13px);font-weight:500;color:#fff;white-space:nowrap}
+
+/* Janela da frente (uma por trabalho, só a ativa aparece) */
+.s0{--s:1.7;--x:calc(63vw - var(--w) * .85 + var(--cx, 0px));--y:calc(50vh - var(--w) * .478);--ry:18deg;--rz:0deg;--o:1;z-index:5}
+.front.off{opacity:0;visibility:hidden}
+/* Inclina na direção do mouse (o script anima suave a cada frame) */
+.tilt{will-change:transform}
+.s0 .cap{opacity:1;transition-delay:.5s}
+.s0 .win{pointer-events:auto;cursor:pointer}
+@media(hover:hover){.peeking .s0 .win{cursor:none}}
+.off .win{pointer-events:none}
+
+/* Cartões do fundo: posições fixas espalhadas (o script sorteia), nunca trocam de lugar.
+   Quando o trabalho deles está na frente, eles só somem devagar; depois voltam devagar. */
+.card{z-index:var(--z);transition:opacity 2s ease var(--fd,1.2s)}  /* reaparece devagar e com atraso */
+.card .win{filter:blur(var(--blur))}
+.card .screen{background-size:cover;background-position:center}
+.card .screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card.hide{opacity:0;transition:opacity .8s ease 0s}                 /* some na hora */
+
+/* ---------- Tela cheia ---------- */
+/* com a tela cheia já opaca, o que fica atrás nem é desenhado (classe vem do js/principal.js) */
+.cobrindo .bg,.cobrindo .orb,.cobrindo .embers,.cobrindo .wrap,.cobrindo header.top{visibility:hidden}
+.view{position:fixed;inset:0;z-index:50;background:#000;opacity:0;pointer-events:none;transition:opacity .35s}
+.view.open{opacity:1;pointer-events:auto}
+/* Caixa 16:9 que cresce até cobrir a tela toda, sem esticar */
+.view-img{position:absolute;width:max(100vw,177.78vh);height:max(56.25vw,100vh);left:calc(50vw - max(100vw,177.78vh) / 2);top:calc(50vh - max(56.25vw,100vh) / 2);
+  transform-origin:0 0;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.pz{position:absolute;inset:0;transform-origin:0 0;background-size:cover;background-position:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.pz.anim{transition:transform .25s ease-out}
+.view.dragging .pz{cursor:grabbing}
+.pz img,.pz video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.back{position:absolute;top:20px;left:20px;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .2s cubic-bezier(.3,1.4,.5,1);box-shadow:0 4px 18px #0008}
+.back:active{transform:scale(.94)}
+.back:focus{outline:none}
+.back:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.help{position:absolute;left:22px;bottom:calc(22px + env(safe-area-inset-bottom));display:grid;gap:5px;font-size:12px;color:#cfcfd4;text-shadow:0 1px 10px #000;pointer-events:none}
+.help b{font-weight:500;color:#fff;padding:1px 6px;border-radius:5px;background:#0a0a0b99;border:1px solid #ffffff1f;margin-right:6px}
+@media(hover:none){.help .kb{display:none}}
+@media(hover:hover){.help .tch{display:none}}
+.view-title{position:absolute;top:24px;right:28px;display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right;
+  max-width:calc(100vw - 120px);text-shadow:0 2px 18px #000;animation:float 5s ease-in-out infinite}
+.view-title strong{font-size:clamp(20px,2.4vw,32px);letter-spacing:-.02em;line-height:1.2}
+.view-title span{font-size:14px;color:#fff}
+/* durante gestos (arrastar/zoom) a interface some suave e volta quando para — classe .busy vem do js/telacheia.js */
+.view .back,.view .help,.view .view-title{transition:opacity .45s ease,background .2s,transform .2s cubic-bezier(.3,1.4,.5,1)}
+.view.busy .back,.view.busy .help,.view.busy .view-title{opacity:0;pointer-events:none;transition:opacity .25s ease,background .2s,transform .2s}
+
+/* ---------- Ícone que segue o mouse em cima da janela ----------
+   Só o ícone, branco, com uma sombra leve pra aparecer em cima de imagens claras. */
+.peek{position:fixed;left:0;top:0;z-index:15;width:22px;height:22px;margin:-11px 0 0 -11px;pointer-events:none;
+  display:grid;place-items:center;color:#fff;filter:drop-shadow(0 1px 3px #000a) drop-shadow(0 0 8px #0006);
+  opacity:0;scale:.6;transition:opacity .2s,scale .3s cubic-bezier(.3,1.5,.5,1)}
+.peek.on{opacity:1;scale:1}
+.peek-ic svg{display:block;width:22px;height:22px}
+@media(hover:none){.peek{display:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* ---------- Celular ---------- */
+@media(max-width:720px){
+  .bg{--w:78vw}
+  /* No celular a janela fica EM CIMA (logo abaixo do topo) e o texto embaixo dela.
+     A janela tem ~50vw de altura, então o texto começa depois disso. */
+  .s0{--s:1.15;--x:calc(52vw - var(--w) * .575);--y:84px;--ry:8deg}
+  .hero,.topic,.block{justify-content:flex-start;padding-top:calc(84px + 51vw + 32px)}
+  #contato{padding-top:96px}
+  section.block{justify-content:flex-start}
+  #trabalhos{padding-top:calc(84px + 51vw + 36px)}
+  /* studios no celular: texto ocupa a largura toda, setas embaixo nas pontas */
+  .st{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"info info info" "prev dots next";row-gap:16px}
+  .st-dots{grid-area:dots;justify-content:center;margin:0}
+  .st-info{grid-area:info}
+  #stPrev{grid-area:prev}
+  #stNext{grid-area:next}
+  .st-name{white-space:normal}
+  .cap{padding:clamp(24px,10%,44px) clamp(22px,8%,36px) 0}
+  .contact-grid{grid-template-columns:minmax(0,1fr)}
+  .dw{justify-self:stretch;max-width:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .bob,.view-title,.cap{animation:none}
+  .slot,.win,.view,.view-img,.pz.anim{transition:none}
+}
