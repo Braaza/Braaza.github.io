@@ -1,3 +1,4 @@
+/* © 2025-2026 Braaza. Todos os direitos reservados / All rights reserved. Cópia e reuso proibidos sem autorização (ver LICENSE). */
 /* ============================================================================
    JANELAS (js/janelas.js)
    Conteúdo de cada janela, ruído da queima, criação das janelas (frente e fundo),

@@ -1,3 +1,4 @@
+/* © 2025-2026 Braaza. Todos os direitos reservados / All rights reserved. Cópia e reuso proibidos sem autorização (ver LICENSE). */
 /* ============================================================================
    ESTADO E DADOS PREPARADOS (js/estado.js)
    Variáveis que vários arquivos usam. Carrega primeiro.

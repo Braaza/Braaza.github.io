@@ -1,3 +1,4 @@
+/* © 2025-2026 Braaza. Todos os direitos reservados / All rights reserved. Cópia e reuso proibidos sem autorização (ver LICENSE). */
 /* ============================================================================
    ESTILO DO SITE (o "Properties" de tudo)
    Cores principais ficam em :root, logo abaixo. Mudou lá, muda no site inteiro.
@@ -344,6 +345,7 @@ footer{position:absolute;left:0;right:0;bottom:0;padding:10px 0 14px;color:var(-
 .res .res-get::before{content:'';width:15px;height:15px;background:currentColor;
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v12M6 10l6 6 6-6M5 20h14'/%3E%3C/svg%3E") center/contain no-repeat;
           mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v12M6 10l6 6 6-6M5 20h14'/%3E%3C/svg%3E") center/contain no-repeat}
+.res .res-terms{display:block;margin-top:12px;font-size:12px;color:var(--mute);max-width:380px}
 .res .res-get.soon{background:#ffffff1c;color:#ffffff99;pointer-events:none;box-shadow:inset 0 0 0 1px #ffffff1f}
 .res .res-get.soon::before{display:none}
 #mais{align-items:center;text-align:center;margin-left:auto;margin-right:auto}

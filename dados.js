@@ -1,3 +1,4 @@
+/* © 2025-2026 Braaza. Todos os direitos reservados / All rights reserved. Cópia e reuso proibidos sem autorização (ver LICENSE). */
 /* ============================================================================
    DADOS DO SITE — tudo que você vai querer trocar fica AQUI.
    Os outros arquivos (pasta js/, estilo.css, index.html) são o "motor" e quase
@@ -154,6 +155,8 @@ const STUDIOS = [
      download: arquivo pra baixar, coloque na pasta recursos/ (ex: 'recursos/porta.rbxm')
      link:     OU um link pra pegar (Toolbox, GitHub, Google Drive...). Abre em outra aba.
      Sem download nem link: o botão aparece como "Em breve".
+     terms:    (opcional) regra de uso desse recurso, ex: { pt: 'Pode usar e editar à vontade.', en: '...' }
+               Sem terms, vale a regra padrão (resTerms nos textos abaixo).
    No fim da lista sempre aparece o "Obter mais", que leva pro seu Discord.
    AS ENTRADAS ABAIXO SÃO EXEMPLOS: troque pelos seus recursos.
    --------------------------------------------------------------------------- */
@@ -197,6 +200,7 @@ const TEXT = {
     // frase de baixo do "Seguindo carreira": 5 pedaços, o 2 e o 4 aparecem destacados
     pitch1: 'Trabalho ', pitch2: 'exclusivo', pitch3: ', preço ', pitch4: 'acessível', pitch5: '.',
     resOpen: 'Recursos grátis', resBack: 'Meus trabalhos', resDownload: 'Baixar', resGet: 'Pegar', resSoon: 'Em breve',
+    resTerms: 'Grátis para usar nos seus jogos. Não pode revender nem republicar como seu.',
     moreTitle: 'Quer mais?', moreText: 'Tem muito mais recursos lá no meu Discord.', moreBtn: 'Obter mais',
     statVisits: 'Visitas', statMembers: 'Membros',
     dev: 'Seguindo carreira há ', and: ' e ', year: ['ano', 'anos'], month: ['mês', 'meses'],
@@ -214,6 +218,7 @@ const TEXT = {
     helpDrag: 'Drag', helpMove: 'move', helpPinch: 'Pinch', back: 'Back', open: 'Expand', visit: 'Visit',
     pitch1: '', pitch2: 'Exclusive', pitch3: ' work, ', pitch4: 'accessible', pitch5: ' pricing.',
     resOpen: 'Free resources', resBack: 'My work', resDownload: 'Download', resGet: 'Get it', resSoon: 'Coming soon',
+    resTerms: 'Free to use in your games. Do not resell or republish it as your own.',
     moreTitle: 'Want more?', moreText: 'There are lots more resources on my Discord.', moreBtn: 'Get more',
     statVisits: 'Visits', statMembers: 'Members',
     dev: 'Building my career for ', and: ' and ', year: ['year', 'years'], month: ['month', 'months'],

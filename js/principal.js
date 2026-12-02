@@ -1,3 +1,4 @@
+/* © 2025-2026 Braaza. Todos os direitos reservados / All rights reserved. Cópia e reuso proibidos sem autorização (ver LICENSE). */
 /* ============================================================================
    LOOP PRINCIPAL (js/principal.js)
    Carrega por último. Um único requestAnimationFrame chama cada sistema, na ordem.

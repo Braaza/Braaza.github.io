@@ -1,3 +1,4 @@
+/* © 2025-2026 Braaza. Todos os direitos reservados / All rights reserved. Cópia e reuso proibidos sem autorização (ver LICENSE). */
 /* ============================================================================
    IDIOMA + DISCORD + LINKS + RODAPÉ + VISITAS (js/contato.js)
    Troca PT/EN, o widget do Discord, os links das redes, a data de atualização

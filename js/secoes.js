@@ -1,3 +1,4 @@
+/* © 2025-2026 Braaza. Todos os direitos reservados / All rights reserved. Cópia e reuso proibidos sem autorização (ver LICENSE). */
 /* ============================================================================
    TROCA DE JANELA + SEÇÕES + STUDIOS (js/secoes.js)
    Qual janela fica na frente, a rotação de mídias, o carrossel dos studios

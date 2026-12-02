@@ -1,3 +1,4 @@
+/* © 2025-2026 Braaza. Todos os direitos reservados / All rights reserved. Cópia e reuso proibidos sem autorização (ver LICENSE). */
 /* ============================================================================
    RECURSOS GRÁTIS (js/recursos.js)
    Monta as partes dos recursos (lista RESOURCES do dados.js) e cuida do botão que
@@ -24,7 +25,8 @@ RESOURCES.forEach((r, k) => {
     else { a.target = '_blank'; a.rel = 'noopener'; } // link: abre em outra aba
   } else a.classList.add('soon');                     // sem nada ainda: "Em breve"
   a.dataset.resBtn = r.download ? 'resDownload' : url ? 'resGet' : 'resSoon';
-  art.append(kind, h, p, a);
+  const terms = document.createElement('small'); terms.className = 'res-terms'; terms.dataset.res = k; terms.dataset.field = 'terms';
+  art.append(kind, h, p, a, terms);
   resBox.appendChild(art);
 });
 
@@ -32,7 +34,7 @@ RESOURCES.forEach((r, k) => {
 function renderResourceTexts() {
   for (const el of document.querySelectorAll('[data-res]')) {
     const v = RESOURCES[el.dataset.res][el.dataset.field];
-    el.textContent = (v && (v[lang] ?? v.pt)) || '';
+    el.textContent = (v && (v[lang] ?? v.pt)) || (el.dataset.field === 'terms' ? TEXT[lang].resTerms : ''); // regra de uso: padrão se não tiver
   }
   const t = TEXT[lang];
   for (const a of document.querySelectorAll('[data-res-btn]')) a.textContent = t[a.dataset.resBtn];

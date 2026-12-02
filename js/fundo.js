@@ -1,3 +1,4 @@
+/* © 2025-2026 Braaza. Todos os direitos reservados / All rights reserved. Cópia e reuso proibidos sem autorização (ver LICENSE). */
 /* ============================================================================
    BRILHOS E BRASAS DO FUNDO (js/fundo.js)
    As duas luzes (vermelha e laranja) que reagem ao mouse e as brasas que sobem.

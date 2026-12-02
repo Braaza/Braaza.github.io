@@ -1,3 +1,4 @@
+// © 2025-2026 Braaza. Todos os direitos reservados / All rights reserved (ver LICENSE).
 // Atualiza o stats.json: visitas dos jogos (placeId) e membros dos grupos (groupId) do Roblox.
 // Roda sozinho todo dia pelo GitHub (ver .github/workflows/stats.yml), ou à mão: node scripts/stats.mjs
 // Ele lê os placeId e groupId que estão em dados.js: pra adicionar, é só pôr lá.
