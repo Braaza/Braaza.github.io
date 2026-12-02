@@ -200,7 +200,7 @@ const TEXT = {
     // frase de baixo do "Seguindo carreira": 5 pedaços, o 2 e o 4 aparecem destacados
     pitch1: 'Trabalho ', pitch2: 'exclusivo', pitch3: ', preço ', pitch4: 'acessível', pitch5: '.',
     resOpen: 'Recursos grátis', resBack: 'Meus trabalhos', resDownload: 'Baixar', resGet: 'Pegar', resSoon: 'Em breve',
-    resTerms: 'Grátis para usar nos seus jogos. Não pode revender nem republicar como seu.',
+    resTerms: 'Uso livre. Proibida a revenda.',
     moreTitle: 'Quer mais?', moreText: 'Tem muito mais recursos lá no meu Discord.', moreBtn: 'Obter mais',
     statVisits: 'Visitas', statMembers: 'Membros',
     dev: 'Seguindo carreira há ', and: ' e ', year: ['ano', 'anos'], month: ['mês', 'meses'],
@@ -218,7 +218,7 @@ const TEXT = {
     helpDrag: 'Drag', helpMove: 'move', helpPinch: 'Pinch', back: 'Back', open: 'Expand', visit: 'Visit',
     pitch1: '', pitch2: 'Exclusive', pitch3: ' work, ', pitch4: 'accessible', pitch5: ' pricing.',
     resOpen: 'Free resources', resBack: 'My work', resDownload: 'Download', resGet: 'Get it', resSoon: 'Coming soon',
-    resTerms: 'Free to use in your games. Do not resell or republish it as your own.',
+    resTerms: 'Free for use only. No reselling.',
     moreTitle: 'Want more?', moreText: 'There are lots more resources on my Discord.', moreBtn: 'Get more',
     statVisits: 'Visits', statMembers: 'Members',
     dev: 'Building my career for ', and: ' and ', year: ['year', 'years'], month: ['month', 'months'],
