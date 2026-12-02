@@ -27,6 +27,7 @@ function applyLang() {
   }
   document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
   for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t[el.dataset.i18n];
+  renderResourceTexts(); updateResButtons();          // recursos grátis (js/recursos.js)
   if (widgetData) renderWidget();
   if (typeof renderUpdated === 'function' && document.getElementById('updated')) renderUpdated();
   if (typeof renderStudioInfo === 'function' && STUDIOS.length) renderStudioInfo(false);
@@ -98,7 +99,7 @@ async function loadWidget() {
     if (inv && /^https:\/\/discord\.(com|gg)\//.test(inv)) {
       discordLink = DISCORD_SERVER || inv;
       renderSocials();
-      if (!DISCORD_SERVER) for (const id of ['dwJoin', 'ctaDiscord', 'navDiscord']) document.getElementById(id).href = inv;
+      if (!DISCORD_SERVER) for (const id of ['dwJoin', 'ctaDiscord', 'navDiscord', 'moreDiscord']) document.getElementById(id).href = inv;
       // o convite também diz o total de membros e o ícone do servidor
       try {
         const code = (DISCORD_SERVER || inv).split('/').pop(); // o seu convite (ou o do widget) diz os números
@@ -116,7 +117,7 @@ document.getElementById('dwName').textContent = DISCORD_NAME;
 
 /* =========== LINKS =========== */
 let discordLink = DISCORD_SERVER;
-for (const id of ['ctaDiscord', 'navDiscord', 'dwJoin']) {
+for (const id of ['ctaDiscord', 'navDiscord', 'dwJoin', 'moreDiscord']) {
   const a = document.getElementById(id);
   if (DISCORD_SERVER) a.href = DISCORD_SERVER;
   a.addEventListener('click', (e) => { if (!discordLink) e.preventDefault(); }); // sem link ainda: não faz nada

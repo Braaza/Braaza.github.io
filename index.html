@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Braaza · Full-stack Roblox Developer</title>
+<!-- ícone do site (aba do navegador e atalho no celular) -->
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
 <!--
   COMO O SITE ESTÁ ORGANIZADO
     index.html  -> a estrutura (igual o Explorer: o que existe e dentro de quê)
@@ -11,6 +14,7 @@
     dados.js    -> SEUS DADOS: textos, janelas, vídeos, studios, links. É o que você mais vai editar.
     js/         -> o motor, um arquivo por sistema (igual ModuleScripts). Raramente precisa mexer:
                    estado.js          variáveis que todos usam
+                   recursos.js        página de recursos grátis (monta a lista e o botão que troca)
                    janelas.js         janelas flutuantes + shader do fogo
                    secoes.js          troca de janela, scroll por partes, studios
                    telacheia.js       janela ampliada (zoom/arrastar), inclinação 3D, ícone do mouse
@@ -41,7 +45,11 @@
 <header class="top">
   <!-- Um botão só: clicar em qualquer parte troca o idioma -->
   <button class="lang" id="lang" type="button" aria-label="Trocar idioma / Switch language" data-on="pt"><span>PT</span><span>EN</span></button>
-  <a class="btn btn-sm" id="navDiscord" href="#" target="_blank" rel="noopener">Discord</a>
+  <div class="top-r">
+    <!-- troca a página entre "meus trabalhos" e "recursos grátis" (js/recursos.js) -->
+    <button class="btn btn-sm btn-ghost res-toggle" type="button" data-i18n="resOpen">Recursos grátis</button>
+    <a class="btn btn-sm" id="navDiscord" href="#" target="_blank" rel="noopener">Discord</a>
+  </div>
 </header>
 
 <!-- Tela cheia: começa escondida, o script abre quando clica na janela da frente -->
@@ -68,7 +76,10 @@
     <p class="since" id="since"></p>
     <!-- frase de apresentação: os pedaços vêm do TEXTO em dados.js (pitch1..pitch5); <strong> = palavra destacada -->
     <p class="pitch"><span data-i18n="pitch1"></span><strong data-i18n="pitch2"></strong><span data-i18n="pitch3"></span><strong data-i18n="pitch4"></strong><span data-i18n="pitch5"></span></p>
-    <a class="btn" id="ctaDiscord" href="#" target="_blank" rel="noopener" ><span data-i18n="cta">Falar no Discord</span><span class="arr" aria-hidden="true">→</span></a>
+    <div class="hero-btns">
+      <a class="btn" id="ctaDiscord" href="#" target="_blank" rel="noopener" ><span data-i18n="cta">Falar no Discord</span><span class="arr" aria-hidden="true">→</span></a>
+      <button class="btn btn-ghost res-toggle" type="button" data-i18n="resOpen">Recursos grátis</button>
+    </div>
   </div>
 
   <div class="narrow">
@@ -77,6 +88,16 @@
     <article class="topic" data-work="3"><h3 class="burn" data-i18n="t3">Modelagem 3D</h3><p data-i18n="t3d">Modelos feitos para rodar bem dentro do jogo.</p></article>
     <article class="topic" data-work="4"><h3 class="burn" data-i18n="t4">Do zero ao fim</h3><p data-i18n="t4d">Modelo, interface e sistema da mesma feature, feitos por uma pessoa só.</p></article>
   </div>
+
+  <!-- RECURSOS GRÁTIS: as partes são criadas pelo js/recursos.js a partir da lista RESOURCES (dados.js).
+       Só aparecem no modo "Recursos grátis"; aí os tópicos e os trabalhos somem. -->
+  <div class="narrow" id="recursos"></div>
+  <!-- fim dos recursos: botão pro Discord (data-work="-1" = a janela queima e não volta) -->
+  <section class="block narrow res-more" id="mais" data-work="-1">
+    <h3 class="burn" data-i18n="moreTitle">Quer mais?</h3>
+    <p data-i18n="moreText">Tem muito mais recursos lá no meu Discord.</p>
+    <a class="btn more-btn" id="moreDiscord" href="#" target="_blank" rel="noopener"><span data-i18n="moreBtn">Obter mais</span><span class="arr" aria-hidden="true">→</span></a>
+  </section>
 
   <!-- data-work="studios": aqui as janelas viram o carrossel dos studios (troca sozinha) -->
   <section class="block narrow" id="trabalhos" data-work="studios">
@@ -126,6 +147,7 @@
 <script src="dados.js"></script>
 <!-- o motor, dividido por sistema (a ordem importa: cada um usa o que veio antes) -->
 <script src="js/estado.js"></script>
+<script src="js/recursos.js"></script>
 <script src="js/janelas.js"></script>
 <script src="js/secoes.js"></script>
 <script src="js/telacheia.js"></script>

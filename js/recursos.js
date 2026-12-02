@@ -1,0 +1,61 @@
+/* ============================================================================
+   RECURSOS GRÁTIS (js/recursos.js)
+   Monta as partes dos recursos (lista RESOURCES do dados.js) e cuida do botão que
+   troca a página entre "Meus trabalhos" e "Recursos grátis".
+   A troca é só uma classe no <body> (.modo-recursos): o CSS esconde uma lista e mostra a outra,
+   e o scroll passa a contar só as partes visíveis. O endereço ganha #recursos, então dá pra
+   mandar o link direto pra essa página: braaza.github.io/#recursos
+   ============================================================================ */
+
+/* Uma parte por recurso: tipo, título que queima, descrição e o botão de pegar */
+const resBox = document.getElementById('recursos');
+RESOURCES.forEach((r, k) => {
+  const art = document.createElement('article');
+  art.className = 'topic res';
+  art.dataset.work = RES_BASE + k;                    // a janela desse recurso vem pra frente aqui
+  const kind = document.createElement('span'); kind.className = 'res-kind'; kind.dataset.res = k; kind.dataset.field = 'kind';
+  const h = document.createElement('h3'); h.className = 'burn'; h.dataset.res = k; h.dataset.field = 'title';
+  const p = document.createElement('p'); p.dataset.res = k; p.dataset.field = 'desc';
+  const a = document.createElement('a'); a.className = 'btn btn-sm res-get';
+  const url = r.download || r.link;
+  if (url) {
+    a.href = url;
+    if (r.download) a.setAttribute('download', '');   // baixa o arquivo direto
+    else { a.target = '_blank'; a.rel = 'noopener'; } // link: abre em outra aba
+  } else a.classList.add('soon');                     // sem nada ainda: "Em breve"
+  a.dataset.resBtn = r.download ? 'resDownload' : url ? 'resGet' : 'resSoon';
+  art.append(kind, h, p, a);
+  resBox.appendChild(art);
+});
+
+/* Textos dos recursos (chamado pelo applyLang em contato.js, quando troca PT/EN) */
+function renderResourceTexts() {
+  for (const el of document.querySelectorAll('[data-res]')) {
+    const v = RESOURCES[el.dataset.res][el.dataset.field];
+    el.textContent = (v && (v[lang] ?? v.pt)) || '';
+  }
+  const t = TEXT[lang];
+  for (const a of document.querySelectorAll('[data-res-btn]')) a.textContent = t[a.dataset.resBtn];
+}
+
+/* O modo começa pelos recursos se o endereço tiver #recursos */
+let resMode = location.hash === '#recursos';
+document.body.classList.toggle('modo-recursos', resMode);
+
+function updateResButtons() {
+  for (const b of document.querySelectorAll('.res-toggle')) {
+    b.dataset.i18n = resMode ? 'resBack' : 'resOpen';  // o mesmo botão vira o "voltar"
+    b.textContent = TEXT[lang][b.dataset.i18n];
+  }
+}
+
+function setResMode(on) {
+  resMode = on;
+  document.body.classList.toggle('modo-recursos', on);
+  history.replaceState(null, '', on ? '#recursos' : location.pathname + location.search);
+  updateResButtons();
+  refreshSections();                                   // o scroll passa a contar só o que está visível
+  currentSection = null;
+  goToSection(Math.min(1, sections.length - 1));       // vai pro primeiro recurso (ou primeiro tópico)
+}
+for (const b of document.querySelectorAll('.res-toggle')) b.addEventListener('click', () => setResMode(!resMode));

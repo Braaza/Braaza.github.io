@@ -150,7 +150,10 @@ document.querySelectorAll('[data-work]').forEach((el) => topicObs.observe(el));
 /* Controle do scroll: cada "puxada" da rodinha/touchpad vai pra próxima parte inteira.
    Depois de mover, ignora o resto do gesto (o touchpad continua mandando eventos por inércia)
    até ele acabar; um gesto novo (ou um clique da rodinha) já pode ir pra próxima. No celular quem cuida é o scroll-snap do CSS. */
-const sections = [...document.querySelectorAll('.hero, .topic, .block')];
+// só as partes visíveis (no modo "Recursos grátis" os tópicos e os trabalhos ficam escondidos, e vice-versa)
+let sections = [];
+function refreshSections() { sections = [...document.querySelectorAll('.hero, .topic, .block')].filter((el) => el.offsetParent !== null); }
+refreshSections();
 /* A troca da janela começa NA HORA; a página só começa a descer/subir um instante depois,
    pra queima aparecer antes do movimento. Scroll rápido: cada nova ordem cancela a anterior. */
 const SCROLL_DELAY = 140; // ms entre começar a queima e começar a rolar

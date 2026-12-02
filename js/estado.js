@@ -33,6 +33,14 @@ for (const st of STUDIOS) WORKS.push({ rotating: STUDIOS.length > 1, title: { pt
   tag: { pt: [].concat(st.role?.pt || []).map((r) => r.text || r).join(' · '), en: [].concat(st.role?.en || []).map((r) => r.text || r).join(' · ') },
   video: st.video, img: st.img, hue: st.hue, link: st.link, studio: true });
 
+/* Os recursos grátis também viram janelas, cada um com o seu grupo (como um tópico a mais).
+   RES_BASE = número do primeiro grupo de recurso (é o data-work das partes de recurso). */
+const RES_BASE = GROUPS.length;
+for (const r of RESOURCES) {
+  WORKS.push({ title: r.title, tag: r.kind, img: r.img, video: r.video, poster: r.poster, hue: r.hue ?? 20, rotating: false });
+  GROUPS.push([WORKS.length - 1]);
+}
+
 let lang = 'pt';
 try { lang = localStorage.getItem('braaza-lang') || 'pt'; } catch (e) {}
 

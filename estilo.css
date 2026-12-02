@@ -70,6 +70,12 @@ h1{font-size:clamp(64px,9vw,140px);font-weight:700;line-height:.9;letter-spacing
 /* brilho que passa pelo botão ao passar o mouse */
 .btn::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffffcc 50%,transparent 65%);transform:translateX(-120%);transition:transform .6s ease}
 .btn:active{transform:translateY(0) scale(.97);box-shadow:0 4px 12px -6px #ff6a1a88;transition-duration:.08s}
+/* botão "fantasma": mesmo formato, cinza meio transparente, sem roubar a atenção do Discord */
+.btn.btn-ghost{background:#ffffff1c;color:var(--ink);box-shadow:inset 0 0 0 1px #ffffff26;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.btn.btn-ghost::after{background:linear-gradient(105deg,transparent 35%,#ffffff22 50%,transparent 65%)}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px}
+.top-r{display:flex;align-items:center;gap:8px}
+button.btn{border:0;font-family:inherit;cursor:pointer}
 .btn .arr{display:inline-block;transition:transform .25s;font-size:1.3em;line-height:0;position:relative;top:-.04em}
 .btn:focus-visible{outline:2px solid #ffffffb3;outline-offset:3px}
 
@@ -85,6 +91,7 @@ h1{font-size:clamp(64px,9vw,140px);font-weight:700;line-height:.9;letter-spacing
 @media(hover:hover){
   .lang:hover{border-color:#ffffff40}
   .btn:hover{background:#fff;transform:translateY(-2px);box-shadow:0 10px 28px -10px #ff6a1a99,0 0 0 1px #ff8a3d33}
+  .btn.btn-ghost:hover{background:#ffffff33;box-shadow:inset 0 0 0 1px #ffffff40}
   .btn:hover::after{transform:translateX(120%)}
   .btn:hover .arr{transform:translateX(4px)}
   .socials a:hover .ic{transform:translateY(-2px) rotate(-6deg)}
@@ -321,4 +328,25 @@ footer{position:absolute;left:0;right:0;bottom:0;padding:10px 0 14px;color:var(-
   html{scroll-behavior:auto}
   .bob,.view-title,.cap{animation:none}
   .slot,.win,.view,.view-img,.pz.anim{transition:none}
+}
+
+/* ===== RECURSOS GRÁTIS (js/recursos.js) =====
+   .modo-recursos no <body> troca qual lista aparece */
+.res,#mais{display:none}
+.modo-recursos .res{display:flex}
+.modo-recursos #mais{display:flex}
+.modo-recursos .topic:not(.res),.modo-recursos #trabalhos{display:none}
+.res-kind{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#ff8a3d;margin:0 0 8px}
+.res .res-get{align-self:flex-start;margin-top:22px}
+.res .res-get::before{content:'';width:15px;height:15px;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v12M6 10l6 6 6-6M5 20h14'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v12M6 10l6 6 6-6M5 20h14'/%3E%3C/svg%3E") center/contain no-repeat}
+.res .res-get.soon{background:#ffffff1c;color:#ffffff99;pointer-events:none;box-shadow:inset 0 0 0 1px #ffffff1f}
+.res .res-get.soon::before{display:none}
+#mais{align-items:center;text-align:center;margin-left:auto;margin-right:auto}
+#mais p{color:#c9c9ce;font-size:18px;margin:0 0 26px}
+#mais .more-btn{align-self:center}
+@media(max-width:720px){
+  #mais{padding-top:96px;justify-content:center}
+  .top-r .btn-ghost{padding:0 12px}
 }

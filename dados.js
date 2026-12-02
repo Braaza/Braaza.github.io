@@ -146,6 +146,39 @@ const STUDIOS = [
 
 
 /* ---------------------------------------------------------------------------
+   5b. RECURSOS GRÁTIS (o botão "Recursos grátis" troca os trabalhos por esta lista)
+   Cada recurso vira uma parte da página com a sua janela, igual os tópicos.
+     title / desc: nome e descrição (pt e en)
+     kind:     tipo, aparece no subtítulo da janela e em cima do título (ex: Modelo, Código, Guia)
+     img ou video: o que aparece na janela (vazio = arte gerada)
+     download: arquivo pra baixar, coloque na pasta recursos/ (ex: 'recursos/porta.rbxm')
+     link:     OU um link pra pegar (Toolbox, GitHub, Google Drive...). Abre em outra aba.
+     Sem download nem link: o botão aparece como "Em breve".
+   No fim da lista sempre aparece o "Obter mais", que leva pro seu Discord.
+   AS ENTRADAS ABAIXO SÃO EXEMPLOS: troque pelos seus recursos.
+   --------------------------------------------------------------------------- */
+const RESOURCES = [
+  { title: { pt: 'Modelo da Toolbox', en: 'Toolbox model' },              // EXEMPLO: troque
+    desc:  { pt: 'Exemplo: um modelo pronto pra usar no seu jogo, direto da Toolbox.',
+             en: 'Example: a ready-to-use model for your game, straight from the Toolbox.' },
+    kind:  { pt: 'Modelo', en: 'Model' }, img: '', video: '', hue: 20,
+    link: '' },
+
+  { title: { pt: 'Sistema de exemplo', en: 'Example system' },             // EXEMPLO: troque
+    desc:  { pt: 'Exemplo: um código em Luau comentado, pra baixar e colocar no Studio.',
+             en: 'Example: a commented Luau script to download and drop into Studio.' },
+    kind:  { pt: 'Código', en: 'Code' }, img: '', video: '', hue: 350,
+    download: '' },
+
+  { title: { pt: 'Guia de exemplo', en: 'Example guide' },                 // EXEMPLO: troque
+    desc:  { pt: 'Exemplo: um arquivo de ajuda explicando um assunto passo a passo.',
+             en: 'Example: a help file explaining a topic step by step.' },
+    kind:  { pt: 'Guia', en: 'Guide' }, img: '', video: '', hue: 35,
+    link: '' },
+];
+
+
+/* ---------------------------------------------------------------------------
    6. TEXTOS DO SITE (português e inglês)
    Troque à vontade, só mantenha as chaves (a parte antes dos dois pontos).
    --------------------------------------------------------------------------- */
@@ -163,6 +196,8 @@ const TEXT = {
     helpDrag: 'Arrastar', helpMove: 'mover', helpPinch: 'Pinça', back: 'Voltar', open: 'Ampliar', visit: 'Visitar',
     // frase de baixo do "Seguindo carreira": 5 pedaços, o 2 e o 4 aparecem destacados
     pitch1: 'Trabalho ', pitch2: 'exclusivo', pitch3: ', preço ', pitch4: 'acessível', pitch5: '.',
+    resOpen: 'Recursos grátis', resBack: 'Meus trabalhos', resDownload: 'Baixar', resGet: 'Pegar', resSoon: 'Em breve',
+    moreTitle: 'Quer mais?', moreText: 'Tem muito mais recursos lá no meu Discord.', moreBtn: 'Obter mais',
     statVisits: 'Visitas', statMembers: 'Membros',
     dev: 'Seguindo carreira há ', and: ' e ', year: ['ano', 'anos'], month: ['mês', 'meses'],
   },
@@ -178,6 +213,8 @@ const TEXT = {
     foot: '© 2026 Braaza · UTC-3, São Paulo, Brazil', updated: 'Updated',
     helpDrag: 'Drag', helpMove: 'move', helpPinch: 'Pinch', back: 'Back', open: 'Expand', visit: 'Visit',
     pitch1: '', pitch2: 'Exclusive', pitch3: ' work, ', pitch4: 'accessible', pitch5: ' pricing.',
+    resOpen: 'Free resources', resBack: 'My work', resDownload: 'Download', resGet: 'Get it', resSoon: 'Coming soon',
+    moreTitle: 'Want more?', moreText: 'There are lots more resources on my Discord.', moreBtn: 'Get more',
     statVisits: 'Visits', statMembers: 'Members',
     dev: 'Building my career for ', and: ' and ', year: ['year', 'years'], month: ['month', 'months'],
   },
