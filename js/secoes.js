@@ -179,8 +179,20 @@ addEventListener('keydown', (e) => {
   goToSection(next);
 });
 let lockUntil = 0, lastWheel = 0, lastAbs = 0, burstMoved = false, target = 0, movedAt = -9999;
+// Mouse em cima de uma caixa que rola sozinha (ex: lista de membros do Discord) e que ainda tem
+// pra onde rolar nessa direção? Então a rodinha rola a caixa, e não a página.
+function scrollsInside(el, dy) {
+  for (; el && el !== document.body; el = el.parentElement) {
+    const oy = getComputedStyle(el).overflowY;
+    if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1) {
+      if (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0) return true;
+    }
+  }
+  return false;
+}
 addEventListener('wheel', (e) => {
   if (isOpen || e.ctrlKey) return;               // tela cheia e zoom do navegador ficam de fora
+  if (scrollsInside(e.target, e.deltaY)) { burstMoved = true; return; } // rola a caixa; o resto do mesmo gesto não troca de parte
   e.preventDefault();
   const now = performance.now(), gap = now - lastWheel, abs = Math.abs(e.deltaY);
   lastWheel = now;
