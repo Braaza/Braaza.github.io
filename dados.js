@@ -85,9 +85,9 @@ const LINKS = [
        ] },
    --------------------------------------------------------------------------- */
 const WORKS = [
-  { title: { pt: 'Showreel', en: 'Showreel' },
+  { title: { pt: 'Toyota AE86', en: 'Toyota AE86' },
     tag:   { pt: 'Destaques', en: 'Highlights' },
-    img: 'img/showreel.jpg?v=202612031925' },
+    img: 'img/showreel.jpg?v=202612032125' },
 
   { title: { pt: 'Sistema de combate', en: 'Combat system' },   // EXEMPLO: troque
     tag:   { pt: 'Sistemas', en: 'Systems' },
