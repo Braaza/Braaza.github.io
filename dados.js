@@ -87,7 +87,7 @@ const LINKS = [
 const WORKS = [
   { title: { pt: 'Showreel', en: 'Showreel' },
     tag:   { pt: 'Destaques', en: 'Highlights' },
-    img: 'img/showreel.jpg' },
+    img: 'img/showreel.jpg?v=202612031925' },
 
   { title: { pt: 'Sistema de combate', en: 'Combat system' },   // EXEMPLO: troque
     tag:   { pt: 'Sistemas', en: 'Systems' },
