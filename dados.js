@@ -199,7 +199,7 @@ const TEXT = {
     helpDrag: 'Arrastar', helpMove: 'mover', helpPinch: 'Pinça', back: 'Voltar', open: 'Ampliar', visit: 'Visitar',
     // frase de baixo do "Seguindo carreira": 5 pedaços, o 2 e o 4 aparecem destacados
     pitch1: 'Trabalho ', pitch2: 'exclusivo', pitch3: ', preço ', pitch4: 'acessível', pitch5: '.',
-    resOpen: 'Recursos grátis', resBack: 'Meus trabalhos', resDownload: 'Baixar', resGet: 'Pegar', resSoon: 'Em breve',
+    resOpen: 'Recursos grátis', resOpenShort: 'Recursos', resBack: 'Meus trabalhos', resDownload: 'Baixar', resGet: 'Pegar', resSoon: 'Em breve',
     resTerms: 'Uso livre. Proibida a revenda.',
     moreTitle: 'Quer mais?', moreText: 'Tem muito mais recursos lá no meu Discord.', moreBtn: 'Obter mais',
     statVisits: 'Visitas', statMembers: 'Membros',
@@ -217,7 +217,7 @@ const TEXT = {
     foot: '© 2026 Braaza · UTC-3, São Paulo, Brazil', updated: 'Updated',
     helpDrag: 'Drag', helpMove: 'move', helpPinch: 'Pinch', back: 'Back', open: 'Expand', visit: 'Visit',
     pitch1: '', pitch2: 'Exclusive', pitch3: ' work, ', pitch4: 'accessible', pitch5: ' pricing.',
-    resOpen: 'Free resources', resBack: 'My work', resDownload: 'Download', resGet: 'Get it', resSoon: 'Coming soon',
+    resOpen: 'Free resources', resOpenShort: 'Resources', resBack: 'My work', resDownload: 'Download', resGet: 'Get it', resSoon: 'Coming soon',
     resTerms: 'Free for use only. No reselling.',
     moreTitle: 'Want more?', moreText: 'There are lots more resources on my Discord.', moreBtn: 'Get more',
     statVisits: 'Visits', statMembers: 'Members',
