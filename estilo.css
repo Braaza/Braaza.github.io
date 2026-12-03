@@ -78,6 +78,8 @@ h1{font-size:clamp(64px,9vw,140px);font-weight:700;line-height:.9;letter-spacing
 .res-lbl{display:grid;white-space:nowrap}
 .res-lbl>span{grid-area:1/1;text-align:center;transition:opacity .25s}
 .modo-recursos .res-lbl .l-open,body:not(.modo-recursos) .res-lbl .l-back{opacity:0;visibility:hidden}
+/* no topo o botão fica do tamanho do texto que aparece (ele fica à esquerda do Discord, então o Discord não se mexe) */
+header .modo-recursos .res-lbl .l-open,.modo-recursos header .res-lbl .l-open,body:not(.modo-recursos) header .res-lbl .l-back{display:none}
 .top-r{display:flex;align-items:center;gap:8px}
 button.btn{border:0;font-family:inherit;cursor:pointer}
 .btn .arr{display:inline-block;transition:transform .25s;font-size:1.3em;line-height:0;position:relative;top:-.04em}
